@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Иван Петров — Разработчик</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --accent: #7c5cfc;
+      --accent2: #c084fc;
+      --accent3: #38bdf8;
+      --bg: #0a0a0a;
+      --card: #111117;
+      --border: rgba(124,92,252,0.18);
+      --text: #e8e8f0;
+      --muted: #6b6b80;
+    }
+
+    html, body {
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    /* ── Animated background orbs ── */
+    body::before, body::after {
+      content: '';
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      pointer-events: none;
+      z-index: 0;
+      animation: drift 14s ease-in-out infinite alternate;
+    }
+    body::before {
+      width: 520px; height: 520px;
+      background: radial-gradient(circle, rgba(124,92,252,0.18) 0%, transparent 70%);
+      top: -160px; left: -160px;
+    }
+    body::after {
+      width: 420px; height: 420px;
+      background: radial-gradient(circle, rgba(56,189,248,0.13) 0%, transparent 70%);
+      bottom: -120px; right: -100px;
+      animation-delay: -7s;
+    }
+    @keyframes drift {
+      from { transform: translate(0, 0) scale(1); }
+      to   { transform: translate(40px, 30px) scale(1.08); }
+    }
+
+    /* ── Card ── */
+    .card {
+      position: relative;
+      z-index: 1;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      padding: 56px 48px 48px;
+      max-width: 420px;
+      width: 90%;
+      text-align: center;
+      box-shadow:
+        0 0 0 1px rgba(124,92,252,0.08),
+        0 32px 80px rgba(0,0,0,0.6),
+        0 0 60px rgba(124,92,252,0.07);
+      backdrop-filter: blur(2px);
+    }
+
+    /* subtle inner top glow */
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 28px;
+      background: linear-gradient(160deg, rgba(124,92,252,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    /* ── Avatar ── */
+    .avatar-wrap {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 28px;
+    }
+    .avatar-ring {
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, var(--accent), var(--accent2), var(--accent3), var(--accent));
+      animation: spin 5s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    .avatar-ring::after {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      background: var(--card);
+    }
+    .avatar {
+      position: relative;
+      z-index: 1;
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #1e1a36 0%, #0f0c1e 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .avatar svg { opacity: 0.9; }
+
+    /* ── Name ── */
+    .name {
+      font-size: clamp(1.8rem, 6vw, 2.25rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      background: linear-gradient(135deg, #fff 0%, var(--accent2) 50%, var(--accent3) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      filter: drop-shadow(0 0 22px rgba(124,92,252,0.55));
+      animation: namePulse 3s ease-in-out infinite alternate;
+      margin-bottom: 10px;
+    }
+    @keyframes namePulse {
+      from { filter: drop-shadow(0 0 16px rgba(124,92,252,0.45)); }
+      to   { filter: drop-shadow(0 0 30px rgba(192,132,252,0.75)); }
+    }
+
+    /* ── Role badge ── */
+    .role {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      background: rgba(124,92,252,0.08);
+      border: 1px solid rgba(124,92,252,0.16);
+      border-radius: 100px;
+      padding: 5px 14px;
+      margin-bottom: 36px;
+    }
+    .role-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 8px #4ade80;
+      animation: blink 1.8s ease-in-out infinite;
+    }
+    @keyframes blink {
+      0%,100% { opacity: 1; }
+      50%      { opacity: 0.3; }
+    }
+
+    /* ── Divider ── */
+    .divider {
+      width: 60px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      margin: 0 auto 28px;
+      border-radius: 2px;
+    }
+
+    /* ── Socials ── */
+    .socials {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 36px;
+    }
+    .social-link {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.7rem;
+      letter-spacing: 0.05em;
+      transition: color 0.25s;
+    }
+    .social-icon {
+      width: 52px; height: 52px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.07);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.25s, border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+    }
+    .social-link:hover .social-icon {
+      transform: translateY(-5px) scale(1.08);
+    }
+    .social-link:hover { color: var(--text); }
+
+    /* Telegram */
+    .social-link.tg .social-icon  { --c: #29a9eb; }
+    .social-link.tg:hover .social-icon {
+      background: rgba(41,169,235,0.15);
+      border-color: rgba(41,169,235,0.4);
+      box-shadow: 0 8px 24px rgba(41,169,235,0.25);
+    }
+    /* GitHub */
+    .social-link.gh .social-icon  { --c: #e0e0e0; }
+    .social-link.gh:hover .social-icon {
+      background: rgba(224,224,224,0.1);
+      border-color: rgba(224,224,224,0.3);
+      box-shadow: 0 8px 24px rgba(200,200,200,0.15);
+    }
+    /* Portfolio */
+    .social-link.web .social-icon { --c: var(--accent2); }
+    .social-link.web:hover .social-icon {
+      background: rgba(192,132,252,0.15);
+      border-color: rgba(192,132,252,0.4);
+      box-shadow: 0 8px 24px rgba(192,132,252,0.25);
+    }
+
+    .social-link svg { transition: fill 0.25s; fill: var(--muted); }
+    .social-link:hover svg { fill: var(--c, var(--accent)); }
+
+    /* ── CTA Button ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      padding: 15px 36px;
+      border-radius: 100px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent2) 100%);
+      box-shadow: 0 4px 32px rgba(124,92,252,0.45);
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.15) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+    .btn:hover::before { opacity: 1; }
+    .btn:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 10px 40px rgba(124,92,252,0.6);
+    }
+    .btn:active { transform: translateY(0) scale(0.98); }
+
+    /* ripple pulse behind button */
+    .btn-wrap {
+      position: relative;
+      display: inline-block;
+    }
+    .btn-wrap::before, .btn-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 100px;
+      background: rgba(124,92,252,0.35);
+      animation: ripple 2.8s ease-out infinite;
+      z-index: -1;
+    }
+    .btn-wrap::after { animation-delay: 1.4s; }
+    @keyframes ripple {
+      0%   { transform: scale(1);    opacity: 0.5; }
+      100% { transform: scale(1.5);  opacity: 0; }
+    }
+
+    /* ── Footer tag ── */
+    .footer {
+      margin-top: 28px;
+      font-size: 0.72rem;
+      color: rgba(107,107,128,0.5);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 480px) {
+      .card { padding: 40px 28px 36px; }
+      .socials { gap: 10px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- Avatar -->
+  <div class="avatar-wrap">
+    <div class="avatar-ring"></div>
+    <div class="avatar">
+      <!-- Person icon SVG -->
+      <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="12" cy="8" r="4" fill="url(#av1)"/>
+        <path d="M4 20c0-4 3.582-7 8-7s8 3 8 7" stroke="url(#av2)" stroke-width="1.8" stroke-linecap="round" fill="none"/>
+        <defs>
+          <linearGradient id="av1" x1="8" y1="4" x2="16" y2="12" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#7c5cfc"/>
+            <stop offset="1" stop-color="#c084fc"/>
+          </linearGradient>
+          <linearGradient id="av2" x1="4" y1="13" x2="20" y2="20" gradientUnits="userSpaceOnUse">
+            <stop stop-color="#7c5cfc"/>
+            <stop offset="1" stop-color="#38bdf8"/>
+          </linearGradient>
+        </defs>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Name -->
+  <h1 class="name">Иван Петров</h1>
+
+  <!-- Role -->
+  <div class="role">
+    <span class="role-dot"></span>
+    Я создаю сайты
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Social icons -->
+  <div class="socials">
+
+    <!-- Telegram -->
+    <a class="social-link tg" href="https://t.me/andrmat1" target="_blank" rel="noopener">
+      <div class="social-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M21.94 3.26a1.5 1.5 0 0 0-1.52-.23L2.56 9.9a1.5 1.5 0 0 0 .12 2.83l3.93 1.22 1.87 5.83a1 1 0 0 0 1.69.4l2.47-2.42 4.16 3.05a1.5 1.5 0 0 0 2.34-1L22.49 4.7a1.5 1.5 0 0 0-.55-1.44ZM9.79 15.28l-.66 2.05-.97-3.04 7.3-6.45-5.67 7.44Zm1.42 2.2.44-1.37 1 .73-1.44.64Zm7.54.73-4.9-3.59 2.38-3.12-6.95 6.14-.84-2.62 8.64-10.63-2.1 13.36a.5.5 0 0 1-.78.35l.55-1.49Z"/>
+        </svg>
+      </div>
+      <span>Telegram</span>
+    </a>
+
+    <!-- GitHub (placeholder) -->
+    <a class="social-link gh" href="#" target="_blank" rel="noopener">
+      <div class="social-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.167 6.839 9.49.5.09.683-.217.683-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.37-1.34-3.37-1.34-.454-1.154-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.03-2.688-.104-.254-.447-1.27.098-2.647 0 0 .84-.269 2.75 1.026A9.578 9.578 0 0 1 12 6.836c.85.004 1.705.115 2.504.337 1.909-1.295 2.747-1.026 2.747-1.026.547 1.377.203 2.393.1 2.647.641.7 1.028 1.595 1.028 2.688 0 3.848-2.338 4.695-4.566 4.944.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10Z"/>
+        </svg>
+      </div>
+      <span>GitHub</span>
+    </a>
+
+    <!-- Portfolio / Globe -->
+    <a class="social-link web" href="#" target="_blank" rel="noopener">
+      <div class="social-icon">
+        <svg width="26" height="26" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2a10 10 0 1 0 0 20A10 10 0 0 0 12 2Zm6.93 6h-2.95a15.65 15.65 0 0 0-1.38-3.56A8.03 8.03 0 0 1 18.93 8ZM12 4.04c.83 1.2 1.48 2.53 1.9 3.96h-3.8c.42-1.43 1.07-2.76 1.9-3.96ZM4.26 14a7.82 7.82 0 0 1 0-4h3.38a16.2 16.2 0 0 0-.14 2 16.2 16.2 0 0 0 .14 2H4.26Zm.81 2h2.95c.32 1.25.78 2.45 1.38 3.56A8.01 8.01 0 0 1 5.07 16Zm2.95-8H5.07a8.01 8.01 0 0 1 4.33-3.56C8.8 5.55 8.34 6.75 8.02 8ZM12 19.96c-.83-1.2-1.48-2.53-1.9-3.96h3.8c-.42 1.43-1.07 2.76-1.9 3.96ZM14.34 14H9.66a14.28 14.28 0 0 1-.16-2c0-.69.06-1.35.16-2h4.68c.1.65.16 1.31.16 2s-.06 1.35-.16 2Zm.25 5.56A15.65 15.65 0 0 0 15.97 16h2.96a8.03 8.03 0 0 1-4.34 3.56ZM15.97 14a16.2 16.2 0 0 0 .14-2 16.2 16.2 0 0 0-.14-2h3.38a7.82 7.82 0 0 1 0 4H15.97Z"/>
+        </svg>
+      </div>
+      <span>Портфолио</span>
+    </a>
+
+  </div>
+
+  <!-- CTA -->
+  <div class="btn-wrap">
+    <a class="btn" href="https://t.me/andrmat1" target="_blank" rel="noopener">
+      <!-- Send/paper-plane icon -->
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="white" xmlns="http://www.w3.org/2000/svg">
+        <path d="M22 2 11 13M22 2 15 22l-4-9-9-4 20-7Z"/>
+        <path d="M22 2 11 13" stroke="white" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <path d="M22 2 15 22l-4-9-9-4 20-7Z" stroke="white" stroke-width="2" stroke-linejoin="round" fill="none"/>
+      </svg>
+      Написать мне
+    </a>
+  </div>
+
+  <p class="footer">@andrmat1 · Ivan Petrov</p>
+
+</div>
+
+</body>
+</html>
